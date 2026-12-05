@@ -109,3 +109,13 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "host locally on http://127.0.0.1:8000/"
 **Done:** Started uvicorn server on port 8000
 **Decision:** Server running, ready for manual testing or commit
+
+## Commit, 2026-12-05T14:38:54Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call"."
+**Done:** Updated guide-state.md, staged all files, key check passed (no files found), committed with message "Module 1: the Gemini call" (commit 5384786, 8 files changed, 600 insertions, 1 deletion)
+**Decision:** Module 1 complete
+
+## Verify .gitignore, 2026-12-05T14:41:45Z
+**Student said:** "Please add .env to .gitignore and commit."
+**Done:** Verified .env is already in .gitignore (line 2) and not tracked by git
+**Decision:** No changes needed, .env is properly ignored
