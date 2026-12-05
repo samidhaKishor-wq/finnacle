@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+1. 
+2. we review the answers also by answering the questions asked by kiro to make the answer more predictable
+3. 
+4.we wait for three tries with a growing wait (exponential algorithm) and try agin.
+5.prompt to the LLM, chatbot and key to .env
+6.I used hash map here because we assign each key.
+7. answer cost more than the question and cost and latency lines in your eval report
+8.in module 1 i built chatbot and in module 2 i built RAG
