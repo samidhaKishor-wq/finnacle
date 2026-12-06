@@ -52,3 +52,70 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims. No fields: the tool takes no parameters."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    This tool takes no input. The system identifies who is asking.
+
+    Returns: a JSON list of the asker's expense claims, newest expense first. Each claim has these fields:
+    - claim_id: the claim's ID, like EXP-0033
+    - employee_id: who filed the claim
+    - expense_date: when the expense happened, as YYYY-MM-DD
+    - vendor: where the money was spent
+    - category: expense type (meal, local_conveyance, client_entertainment, etc.)
+    - amount: cost in rupees, as an integer
+    - status: approved, pending, or rejected
+    - decided_by: who approved or rejected (empty string if pending)
+    - submitted_on: when the claim was filed, as YYYY-MM-DD
+
+    Returns an empty list if the employee has no claims.
+    """
+    import csv
+    from pathlib import Path
+
+    # Step 3: Read and validate the asker_id from meta
+    asker_id = getattr(ctx.request_context.meta, "asker_id", None)
+    if asker_id is None:
+        raise ValueError("No asker provided in request meta")
+    
+    logger.info("get_my_expense_claims called by %s", asker_id)
+
+    # Step 4: Set up CSV reading
+    claims_file = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    
+    with open(claims_file, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        
+        # Step 5: Filter claims by employee_id
+        all_claims = list(reader)
+        my_claims = [row for row in all_claims if row["employee_id"] == asker_id]
+    
+    # Step 6: Sort claims by expense_date descending
+    sorted_claims = sorted(my_claims, key=lambda c: c["expense_date"], reverse=True)
+    
+    # Step 7: Convert amount to integer
+    # Step 8: Handle decided_by empty value (keep as-is)
+    result = []
+    for claim in sorted_claims:
+        result.append({
+            "claim_id": claim["claim_id"],
+            "employee_id": claim["employee_id"],
+            "expense_date": claim["expense_date"],
+            "vendor": claim["vendor"],
+            "category": claim["category"],
+            "amount": int(claim["amount"]),
+            "status": claim["status"],
+            "decided_by": claim["decided_by"],
+            "submitted_on": claim["submitted_on"],
+        })
+    
+    # Step 9: Return as JSON
+    return json.dumps(result, ensure_ascii=False)
