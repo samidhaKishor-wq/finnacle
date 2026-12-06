@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. 
+1. It retries and it waits in exponential backoff way ,and it gives a busy server room to recover.
 2. we review the answers also by answering the questions asked by kiro to make the answer more predictable
-3. 
+3. whether the user has signed in or not ,if not then it does not show id, if signed in then only it shows ids.
 4.we wait for three tries with a growing wait (exponential algorithm) and try agin.
-5.prompt to the LLM, chatbot and key to .env
+5.prompt to the LLM, chatbot and key to .env. the asker is never taken from the message.
 6.I used hash map here because we assign each key.
 7. answer cost more than the question and cost and latency lines in your eval report
-8.in module 1 i built chatbot and in module 2 i built RAG
+8.in module 1 i built chatbot and in module 2 i built RAG. git tags ,built piece in each module which was already given.
