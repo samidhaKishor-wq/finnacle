@@ -163,3 +163,9 @@ Conversation memory, questions back to the user, and allow-lists are in the full
 
 **Suggestion for future:**
 Add a configuration file for MAX_AI_CALLS so different environments (dev, prod) can have different limits without code changes.
+
+
+## Commit, 2026-12-06T13:38:51Z
+**Student said:** "start the server at 127.0.0.1 and commit with tag git tag -a module-3b -m "Module 3b: the guard and the agent""
+**Done:** Started uvicorn server on http://127.0.0.1:8000. Committed 8 files (721 insertions). Created annotated tag module-3b. Working tree is clean.
+**Decision:** Module 3b complete.
